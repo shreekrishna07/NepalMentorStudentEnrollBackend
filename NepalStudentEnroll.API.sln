@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36401.2 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NepalStudentEnroll.API", "NepalStudentEnroll.API\NepalStudentEnroll.API.csproj", "{8C2EF729-C10F-40F9-BD69-F52D5AD3EFDE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8C2EF729-C10F-40F9-BD69-F52D5AD3EFDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C2EF729-C10F-40F9-BD69-F52D5AD3EFDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C2EF729-C10F-40F9-BD69-F52D5AD3EFDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C2EF729-C10F-40F9-BD69-F52D5AD3EFDE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2F8CBA45-D4E7-4565-ABFB-E6DBFB56CD7E}
+	EndGlobalSection
+EndGlobal

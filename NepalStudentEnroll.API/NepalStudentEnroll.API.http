@@ -1,0 +1,6 @@
+@NepalStudentEnroll.API_HostAddress = http://localhost:5048
+
+GET {{NepalStudentEnroll.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
