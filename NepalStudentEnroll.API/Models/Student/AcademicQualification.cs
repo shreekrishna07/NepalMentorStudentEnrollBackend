@@ -9,7 +9,7 @@ namespace NepalStudentEnroll.API.Models
         public long QualId { get; set; }
         public long StudentId { get; set; }
 
-        [Required][MaxLength(50)] public string Qualification { get; set; } = null!;
+       [MaxLength(50)] public string Qualification { get; set; } = null!;
         [MaxLength(100)] public string? BoardUniversity { get; set; }
         [MaxLength(150)] public string? InstitutionName { get; set; }
         [MaxLength(10)] public string? PassedYearBs { get; set; }

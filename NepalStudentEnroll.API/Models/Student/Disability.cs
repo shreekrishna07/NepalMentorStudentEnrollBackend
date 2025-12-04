@@ -11,7 +11,7 @@ namespace NepalStudentEnroll.API.Models
 
         public long StudentId { get; set; }
 
-        [Required, StringLength(20)]
+        [StringLength(20)]
         public string Status { get; set; } = "None"; // "None", "Yes"
 
         [StringLength(100)]

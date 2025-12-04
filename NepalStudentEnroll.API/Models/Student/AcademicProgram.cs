@@ -10,7 +10,7 @@ namespace NepalStudentEnroll.API.Models
 
         public int FacultyId { get; set; }
 
-        [Required]
+       
         [MaxLength(100)]
         public string Name { get; set; } = null!;
 

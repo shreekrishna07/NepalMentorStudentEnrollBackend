@@ -11,7 +11,7 @@ namespace NepalStudentEnroll.API.Models
 
         public long StudentId { get; set; }
 
-        [Required, StringLength(50)]
+        [StringLength(50)]
         public string CitizenshipNo { get; set; } = null!;
 
         public DateTime? IssueDate { get; set; }

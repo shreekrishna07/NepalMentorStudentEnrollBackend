@@ -8,13 +8,13 @@ namespace NepalStudentEnroll.API.Models
     {
         public long StudentId { get; set; }
 
-        [Required, StringLength(50)]
+        [StringLength(50)]
         public string FirstName { get; set; } = null!;
 
         [StringLength(50)]
         public string? MiddleName { get; set; }
 
-        [Required, StringLength(50)]
+        [StringLength(50)]
         public string LastName { get; set; } = null!;
 
         public DateTime Dob { get; set; }
@@ -22,25 +22,25 @@ namespace NepalStudentEnroll.API.Models
         [StringLength(100)]
         public string? PlaceOfBirth { get; set; }
 
-        [Required, Column(TypeName = "varchar(100)")]
+        [Column(TypeName = "varchar(100)")]
         public string Email { get; set; } = null!;
 
         [Column(TypeName = "varchar(100)")]
         public string? AltEmail { get; set; }
 
-        [Required, Column(TypeName = "varchar(15)")]
+        [Column(TypeName = "varchar(15)")]
         public string PrimaryMobile { get; set; } = null!;
 
         [Column(TypeName = "varchar(15)")]
         public string? SecondaryMobile { get; set; }
 
-        [Required, Column(TypeName = "varchar(10)")]
+        [Column(TypeName = "varchar(10)")]
         public string Gender { get; set; } = null!;
 
         [Column(TypeName = "varchar(10)")]
         public string? BloodGroup { get; set; }
 
-        [Required, Column(TypeName = "varchar(20)")]
+        [Column(TypeName = "varchar(20)")]
         public string MaritalStatus { get; set; } = "Single";
 
         [Column(TypeName = "varchar(50)")]

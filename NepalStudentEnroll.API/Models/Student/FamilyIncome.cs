@@ -11,13 +11,13 @@ namespace NepalStudentEnroll.API.Models
 
         public long StudentId { get; set; }
 
-        [Required, StringLength(50)]
+        [StringLength(50)]
         public string IncomeRange { get; set; } = null!; // "<5 Lakh", "5-10 Lakh", etc.
 
         [StringLength(100)]
-        public string? FatherOccupation { get; set; }
+         public string? FatherOccupation { get; set; }
 
-        [StringLength(100)]
+         [StringLength(100)]
         public string? MotherOccupation { get; set; }
 
         public decimal? AnnualIncome { get; set; }

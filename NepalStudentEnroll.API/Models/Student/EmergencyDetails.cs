@@ -11,13 +11,13 @@ namespace NepalStudentEnroll.API.Models
 
         public long StudentId { get; set; }
 
-        [Required, StringLength(100)]
+        [StringLength(100)]
         public string EmergencyName { get; set; } = null!;
 
-        [Required, StringLength(50)]
+        [StringLength(50)]
         public string EmergencyRelation { get; set; } = null!; // Father, Mother, Spouse, etc.
 
-        [Required, Column(TypeName = "varchar(15)")]
+        [Column(TypeName = "varchar(15)")]
         public string EmergencyMobile { get; set; } = null!;
 
         [Column(TypeName = "varchar(15)")]

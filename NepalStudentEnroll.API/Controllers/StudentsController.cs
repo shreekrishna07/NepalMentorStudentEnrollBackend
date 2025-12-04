@@ -11,15 +11,15 @@ namespace NepalStudentEnroll.API.Controllers
     public class StudentsController : ControllerBase
     {
         private readonly IStudentService _studentService;
-        private readonly AppDbContext _context; // <-- YE ADD KIYA HAI
+        private readonly AppDbContext _context;
 
         public StudentsController(IStudentService studentService, AppDbContext context)
         {
             _studentService = studentService;
-            _context = context; // <-- YE INJECT KIYA
+            _context = context;
         }
 
-        // 1. GET: api/students/options → SAB DROPDOWNS KA DATA EK HI CALL MEIN!
+        // 1. GET: api/students/options → Only one GET API for all dropdowns
         [HttpGet("options")]
         public IActionResult GetAllDropdownOptions()
         {
@@ -49,39 +49,17 @@ namespace NepalStudentEnroll.API.Controllers
             return Ok(data);
         }
 
-        // 2. GET: api/students → List of all students
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<object>>> GetAllStudents()
-        {
-            var students = await _studentService.GetAllStudentsAsync();
-            return Ok(students);
-        }
-
-        // 3. GET: api/students/{id} → Single student details
-        [HttpGet("{id}")]
-        public async Task<ActionResult<object>> GetStudentById(long id)
-        {
-            var student = await _studentService.GetStudentByIdAsync(id);
-            if (student == null)
-                return NotFound(new { message = "Student not found" });
-            return Ok(student);
-        }
-
-        // 4. POST: api/students → Submit form + files
-        [HttpPost]
+        // 2. POST: api/students/enroll → Create/Enroll new student
+        [HttpPost("enroll")]
         public async Task<ActionResult> CreateStudent([FromForm] StudentCreateDto dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new { message = "Validation failed", errors = ModelState });
 
             try
             {
                 var studentId = await _studentService.CreateStudentAsync(dto);
-                return CreatedAtAction(
-                    nameof(GetStudentById),
-                    new { id = studentId },
-                    new { message = "Student enrolled successfully!", studentId }
-                );
+                return Created($"/api/students/{studentId}", new { message = "Student enrolled successfully!", studentId });
             }
             catch (Exception ex)
             {
@@ -89,29 +67,27 @@ namespace NepalStudentEnroll.API.Controllers
             }
         }
 
-        // PUT: api/students/{id}
+        // 3. PUT: api/students/{id} → Update existing student
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateStudent(long id, [FromForm] StudentCreateDto dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new { message = "Validation failed", errors = ModelState });
 
             var result = await _studentService.UpdateStudentAsync(id, dto);
-            if (!result)
-                return NotFound(new { message = "Student not found" });
-
-            return Ok(new { message = "Student updated successfully!" });
+            return result
+                ? Ok(new { message = "Student updated successfully!" })
+                : NotFound(new { message = "Student not found" });
         }
 
-        // DELETE: api/students/{id}
+        // 4. DELETE: api/students/{id} → Delete student
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteStudent(long id)
         {
             var result = await _studentService.DeleteStudentAsync(id);
-            if (!result)
-                return NotFound(new { message = "Student not found" });
-
-            return Ok(new { message = "Student deleted successfully!" });
+            return result
+                ? Ok(new { message = "Student deleted successfully!" })
+                : NotFound(new { message = "Student not found" });
         }
     }
 }
